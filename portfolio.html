@@ -175,22 +175,27 @@ body { background: #0A0A0A; min-height: 100vh; }
   justify-content: center;
   padding: 32px 16px;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
   visibility: hidden;
   pointer-events: none;
-  transition: visibility 0s linear 0.25s;
+  transition: visibility 0s linear 0.35s;   /* скрываем, когда закрытие закончилось */
 }
+.case-overlay:not(.open) { overflow: hidden; }
+.case-overlay.open { visibility: visible; pointer-events: all; transition-delay: 0s; }
+
+/* затемнение уходит ровно за то же время, что и окно */
 .case-overlay::before {
   content: '';
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.88);
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.35s ease;
 }
-.case-overlay.open { visibility: visible; pointer-events: all; transition-delay: 0s; }
-.case-overlay.open::before { opacity: 1; }
+.case-overlay.open::before { opacity: 1; transition-duration: 0.2s; }
 
+/* закрытие: окно уезжает вниз за экран вместе с затемнением */
 .case-modal {
   background: linear-gradient(135deg, #0d0d0d 35%, #1a1a1a 100%);
   border: 1px solid #1B1B1B;
@@ -198,10 +203,19 @@ body { background: #0A0A0A; min-height: 100vh; }
   width: 100%; max-width: 720px;
   position: relative;
   flex-shrink: 0;
-  transform: translateY(24px);
-  transition: transform 0.3s var(--ease);
+  transform: translateY(100vh);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 1, 1);
 }
-.case-overlay.open .case-modal { transform: translateY(0); }
+/* открытие: небольшой подъём */
+.case-overlay.open .case-modal {
+  transform: translateY(0);
+  transition: none;
+  animation: caseIn 0.3s var(--ease);
+}
+@keyframes caseIn {
+  from { transform: translateY(24px); }
+  to   { transform: translateY(0); }
+}
 
 .case-close {
   position: absolute; top: 16px; right: 16px;
@@ -269,7 +283,8 @@ body { background: #0A0A0A; min-height: 100vh; }
 
 @media (prefers-reduced-motion: reduce) {
   .page-content { animation: none; }
-  .case-overlay::before, .case-modal { transition: none; }
+  .case-overlay, .case-overlay::before, .case-modal { transition: none; }
+  .case-overlay.open .case-modal { animation: none; }
 }
 </style>
 </head>
@@ -310,16 +325,16 @@ body { background: #0A0A0A; min-height: 100vh; }
         "tag":      "Сайты",
         "date":     "Июнь 2026",
         "desc":     "Лендинг для частного косметолога. Задача — вызвать доверие к специалисту и подтолкнуть к записи на процедуру. Светлая чистая эстетика, мягкая типографика и акцент на «до/после», прайс и услуги. Адаптивная вёрстка с удобной формой записи на мобильных.",
-        "cover":    "img/portfolio/cosmetolog/Portfolio.png",
+        "cover":    "img/portfolio/website/cosmetolog/Portfolio.webp",
         "gallery": [
-          "img/portfolio/cosmetolog/Portfolio.png",
-          "img/portfolio/cosmetolog/Portfolio1.png",
-          "img/portfolio/cosmetolog/Portfolio2.png",
-          "img/portfolio/cosmetolog/Portfolio3.png"
+          "img/portfolio/website/cosmetolog/Portfolio.webp",
+          "img/portfolio/website/cosmetolog/Portfolio1.webp",
+          "img/portfolio/website/cosmetolog/Portfolio2.webp",
+          "img/portfolio/website/cosmetolog/Portfolio3.webp"
         ]
       }</script>
       <div class="card-cover">
-        <img src="img/portfolio/cosmetolog/Portfolio.png" alt="Cosmetolog" loading="lazy">
+        <img src="img/portfolio/website/cosmetolog/Portfolio.webp" alt="Cosmetolog" loading="lazy">
       </div>
       <div class="card-info">
         <div class="card-text">
@@ -339,16 +354,16 @@ body { background: #0A0A0A; min-height: 100vh; }
         "tag":      "Сайты",
         "date":     "Июнь 2026",
         "desc":     "Лендинг для диджея, выступающего на частных и корпоративных мероприятиях. Задача — передать энергетику живых сетов и упростить бронирование. Тёмная тема с фирменным оранжевым акцентом, крупная акцидентная типографика, чёткая иерархия блоков и адаптивная вёрстка под мобильные устройства.",
-        "cover":    "img/portfolio/ken/Portfolio.png",
+        "cover":    "img/portfolio/website/ken/Portfolio.webp",
         "gallery": [
-          "img/portfolio/ken/Portfolio.png",
-          "img/portfolio/ken/Portfolio1.png",
-          "img/portfolio/ken/Portfolio2.png",
-          "img/portfolio/ken/Portfolio3.png"
+          "img/portfolio/website/ken/Portfolio.webp",
+          "img/portfolio/website/ken/Portfolio1.webp",
+          "img/portfolio/website/ken/Portfolio2.webp",
+          "img/portfolio/website/ken/Portfolio3.webp"
         ]
       }</script>
       <div class="card-cover">
-        <img src="img/portfolio/ken/Portfolio.png" alt="EVENT DJ" loading="lazy">
+        <img src="img/portfolio/website/ken/Portfolio.webp" alt="EVENT DJ" loading="lazy">
       </div>
       <div class="card-info">
         <div class="card-text">
@@ -368,13 +383,13 @@ body { background: #0A0A0A; min-height: 100vh; }
         "tag":      "Баннеры",
         "date":     "2026",
         "desc":     "Рекламный баннер для магазина аксессуаров для смартфонов.",
-        "cover":    "img/portfolio/banner/Превью1.png",
+        "cover":    "img/portfolio/banner/Превью1.webp",
         "gallery": [
-          "img/portfolio/banner/Баннер1.png"
+          "img/portfolio/banner/Баннер1.webp"
         ]
       }</script>
       <div class="card-cover">
-        <img src="img/portfolio/banner/Превью1.png" alt="Na Gadget 44" loading="lazy">
+        <img src="img/portfolio/banner/Превью1.webp" alt="Na Gadget 44" loading="lazy">
       </div>
       <div class="card-info">
         <div class="card-text">
@@ -394,14 +409,14 @@ body { background: #0A0A0A; min-height: 100vh; }
         "tag":      "Печать",
         "date":     "Март 2026",
         "desc":     "Визитка для цветочного онлайн-магазина. Задача: создать современный дизайн, ориентированный на молодежную аудиторию. Акцент на минимализм, яркие акценты и удобство восприятия ключевой информации.",
-        "cover":    "img/portfolio/print/Превью1.png",
+        "cover":    "img/portfolio/print/Превью1.webp",
         "gallery": [
-          "img/portfolio/print/Визитка1.png",
-          "img/portfolio/print/Визитка1_1.png"
+          "img/portfolio/print/Визитка1.webp",
+          "img/portfolio/print/Визитка1_1.webp"
         ]
       }</script>
       <div class="card-cover">
-        <img src="img/portfolio/print/Превью1.png" alt="Визитка Pablo" loading="lazy">
+        <img src="img/portfolio/print/Превью1.webp" alt="Визитка Pablo" loading="lazy">
       </div>
       <div class="card-info">
         <div class="card-text">
@@ -421,14 +436,14 @@ body { background: #0A0A0A; min-height: 100vh; }
         "tag":      "Печать",
         "date":     "Март 2026",
         "desc":     "Визитка для онлайн-магазина. Задача: создать элегантный дизайн для взрослой аудитории. Акцент на статусность, качество и доверие. Использована классическая типографика и сдержанная цветовая гамма.",
-        "cover":    "img/portfolio/print/Превью2.png",
+        "cover":    "img/portfolio/print/Превью2.webp",
         "gallery": [
-          "img/portfolio/print/test1.png",
-          "img/portfolio/print/Визитка2_2.png"
+          "img/portfolio/print/test1.webp",
+          "img/portfolio/print/Визитка2_2.webp"
         ]
       }</script>
       <div class="card-cover">
-        <img src="img/portfolio/print/Превью2.png" alt="Визитка Pablo 2" loading="lazy">
+        <img src="img/portfolio/print/Превью2.webp" alt="Визитка Pablo 2" loading="lazy">
       </div>
       <div class="card-info">
         <div class="card-text">
