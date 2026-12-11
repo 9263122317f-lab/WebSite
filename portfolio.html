@@ -25,10 +25,7 @@ body { background: #0A0A0A; min-height: 100vh; }
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.page-content {
-  animation: pageFadeIn 0.25s var(--ease) both;
-  transform: translateZ(0);
-}
+.page-content { animation: pageFadeIn 0.25s var(--ease) backwards; }
 .page-content.fade-out {
   opacity: 0;
   transform: translateY(-8px);
@@ -166,36 +163,45 @@ body { background: #0A0A0A; min-height: 100vh; }
 .empty-icon { font-size: 32px; opacity: 0.2; }
 .empty-text { font-family: 'Kinetika', sans-serif; font-size: 15px; color: #3a3a3a; }
 
-/* ── МОДАЛКА-КЕЙС ── */
+/* ── МОДАЛКА-КЕЙС ──
+   Затемнение вынесено в ::before и анимируется отдельно от контента,
+   чтобы браузер не рендерил огромный слой с длинными скриншотами. */
 .case-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.88);
   z-index: 1000;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: 32px 16px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  will-change: opacity;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.25s;
 }
-.case-overlay.open { opacity: 1; pointer-events: all; }
+.case-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.case-overlay.open { visibility: visible; pointer-events: all; transition-delay: 0s; }
+.case-overlay.open::before { opacity: 1; }
 
 .case-modal {
   background: linear-gradient(135deg, #0d0d0d 35%, #1a1a1a 100%);
   border: 1px solid #1B1B1B;
   border-radius: 32px;
   width: 100%; max-width: 720px;
-  transform: scale(0.9) translateY(20px);
-  transition: transform 0.35s var(--ease);
   position: relative;
   flex-shrink: 0;
+  transform: translateY(24px);
+  transition: transform 0.3s var(--ease);
 }
-.case-overlay.open .case-modal { transform: scale(1) translateY(0); }
+.case-overlay.open .case-modal { transform: translateY(0); }
 
 .case-close {
   position: absolute; top: 16px; right: 16px;
@@ -260,6 +266,11 @@ body { background: #0A0A0A; min-height: 100vh; }
   .case-body { padding: 20px 18px; gap: 18px; }
   .case-title { font-size: 26px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .page-content { animation: none; }
+  .case-overlay::before, .case-modal { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -292,89 +303,89 @@ body { background: #0A0A0A; min-height: 100vh; }
 <div class="page-content">
   <main class="portfolio-grid" id="portfolioGrid">
 
-     <!-- Сайт Cosmetolog -->
-<div class="portfolio-card" data-category="site" aria-label="Сайт Cosmetolog" role="button" tabindex="0">
-  <script type="application/json" class="case-data">{
-    "title":    "Cosmetolog",
-    "tag":      "Сайты",
-    "date":     "Июнь 2026",
-    "desc":     "Лендинг для частного косметолога. Задача — вызвать доверие к специалисту и подтолкнуть к записи на процедуру. Светлая чистая эстетика, мягкая типографика и акцент на «до/после», прайс и услуги. Адаптивная вёрстка с удобной формой записи на мобильных.",
-    "cover":    "img/portfolio/website/cosmetolog/Portfolio.png",
-    "gallery": [
-      "img/portfolio/website/cosmetolog/Portfolio.png",
-      "img/portfolio/website/cosmetolog/Portfolio1.png",
-     "img/portfolio/website/cosmetolog/Portfolio2.png",
-      "img/portfolio/website/cosmetolog/Portfolio3.png"
-    ]
-  }</script>
-  <div class="card-cover">
-    <img src="img/portfolio/website/cosmetolog/Portfolio.png" alt="Cosmetolog" loading="lazy">
-  </div>
-  <div class="card-info">
-    <div class="card-text">
-      <span class="card-label">Сайты</span>
-      <span class="card-name">Cosmetolog</span>
+    <!-- Сайт Cosmetolog -->
+    <div class="portfolio-card" data-category="site" aria-label="Сайт Cosmetolog" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "Cosmetolog",
+        "tag":      "Сайты",
+        "date":     "Июнь 2026",
+        "desc":     "Лендинг для частного косметолога. Задача — вызвать доверие к специалисту и подтолкнуть к записи на процедуру. Светлая чистая эстетика, мягкая типографика и акцент на «до/после», прайс и услуги. Адаптивная вёрстка с удобной формой записи на мобильных.",
+        "cover":    "img/portfolio/cosmetolog/Portfolio.png",
+        "gallery": [
+          "img/portfolio/cosmetolog/Portfolio.png",
+          "img/portfolio/cosmetolog/Portfolio1.png",
+          "img/portfolio/cosmetolog/Portfolio2.png",
+          "img/portfolio/cosmetolog/Portfolio3.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/cosmetolog/Portfolio.png" alt="Cosmetolog" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">Сайты</span>
+          <span class="card-name">Cosmetolog</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
     </div>
-    <span class="card-btn" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </span>
-  </div>
-</div>
 
     <!-- Сайт EVENT DJ -->
-<div class="portfolio-card" data-category="site" aria-label="Сайт EVENT DJ" role="button" tabindex="0">
-  <script type="application/json" class="case-data">{
-    "title":    "EVENT DJ",
-    "tag":      "Сайты",
-    "date":     "Июнь 2026",
-    "desc":     "Лендинг для диджея, выступающего на частных и корпоративных мероприятиях. Задача — передать энергетику живых сетов и упростить бронирование. Тёмная тема с фирменным оранжевым акцентом, крупная акцидентная типографика, чёткая иерархия блоков и адаптивная вёрстка под мобильные устройства.",
-    "cover":    "img/portfolio/website/ken/Portfolio.png",
-    "gallery": [
-      "img/portfolio/website/ken/Portfolio.png",
-      "img/portfolio/website/ken/Portfolio1.png",
-      "img/portfolio/website/ken/Portfolio2.png",
-      "img/portfolio/website/ken/Portfolio3.png"
-    ]
-  }</script>
-  <div class="card-cover">
-    <img src="img/portfolio/website/ken/Portfolio.png" alt="EVENT DJ" loading="lazy">
-  </div>
-  <div class="card-info">
-    <div class="card-text">
-      <span class="card-label">Сайты</span>
-      <span class="card-name">EVENT DJ</span>
+    <div class="portfolio-card" data-category="site" aria-label="Сайт EVENT DJ" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "EVENT DJ",
+        "tag":      "Сайты",
+        "date":     "Июнь 2026",
+        "desc":     "Лендинг для диджея, выступающего на частных и корпоративных мероприятиях. Задача — передать энергетику живых сетов и упростить бронирование. Тёмная тема с фирменным оранжевым акцентом, крупная акцидентная типографика, чёткая иерархия блоков и адаптивная вёрстка под мобильные устройства.",
+        "cover":    "img/portfolio/ken/Portfolio.png",
+        "gallery": [
+          "img/portfolio/ken/Portfolio.png",
+          "img/portfolio/ken/Portfolio1.png",
+          "img/portfolio/ken/Portfolio2.png",
+          "img/portfolio/ken/Portfolio3.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/ken/Portfolio.png" alt="EVENT DJ" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">Сайты</span>
+          <span class="card-name">EVENT DJ</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
     </div>
-    <span class="card-btn" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </span>
-  </div>
-</div>
 
-        <!-- Баннер Na Gadget 44 -->
-<div class="portfolio-card" data-category="banner" aria-label="Баннер Na Gadget 44" role="button" tabindex="0">
-  <script type="application/json" class="case-data">{
-    "title":    "Na Gadget 44",
-    "tag":      "Баннеры",
-    "date":     "2026",
-    "desc":     "Рекламный баннер для магазина аксессуаров для смартфонов.",
-    "cover":    "img/portfolio/banner/Превью1.png",
-    "gallery": [
-      "img/portfolio/banner/Баннер1.png"
-    ]
-  }</script>
-  <div class="card-cover">
-    <img src="img/portfolio/banner/Превью1.png" alt="Na Gadget 44" loading="lazy">
-  </div>
-  <div class="card-info">
-    <div class="card-text">
-      <span class="card-label">Баннеры</span>
-      <span class="card-name">Na Gadget 44</span>
+    <!-- Баннер Na Gadget 44 -->
+    <div class="portfolio-card" data-category="banner" aria-label="Баннер Na Gadget 44" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "Na Gadget 44",
+        "tag":      "Баннеры",
+        "date":     "2026",
+        "desc":     "Рекламный баннер для магазина аксессуаров для смартфонов.",
+        "cover":    "img/portfolio/banner/Превью1.png",
+        "gallery": [
+          "img/portfolio/banner/Баннер1.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/banner/Превью1.png" alt="Na Gadget 44" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">Баннеры</span>
+          <span class="card-name">Na Gadget 44</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
     </div>
-    <span class="card-btn" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </span>
-  </div>
-</div>
 
     <!-- Визитка Pablo -->
     <div class="portfolio-card" data-category="print" aria-label="Визитка Pablo" role="button" tabindex="0">
@@ -403,9 +414,8 @@ body { background: #0A0A0A; min-height: 100vh; }
       </div>
     </div>
 
-    <!-- Добавляй новые карточки сюда ↓ -->
-
-    <div class="portfolio-card" data-category="print" aria-label="Визитка 2" role="button" tabindex="0">
+    <!-- Визитка Pablo 2 -->
+    <div class="portfolio-card" data-category="print" aria-label="Визитка Pablo 2" role="button" tabindex="0">
       <script type="application/json" class="case-data">{
         "title":    "Визитка Pablo 2",
         "tag":      "Печать",
@@ -418,7 +428,7 @@ body { background: #0A0A0A; min-height: 100vh; }
         ]
       }</script>
       <div class="card-cover">
-        <img src="img/portfolio/print/Превью2.png" alt="Визитка 2" loading="lazy">
+        <img src="img/portfolio/print/Превью2.png" alt="Визитка Pablo 2" loading="lazy">
       </div>
       <div class="card-info">
         <div class="card-text">
@@ -430,6 +440,8 @@ body { background: #0A0A0A; min-height: 100vh; }
         </span>
       </div>
     </div>
+
+    <!-- Добавляй новые карточки сюда ↓ -->
 
   </main>
 
@@ -445,7 +457,7 @@ body { background: #0A0A0A; min-height: 100vh; }
     <button class="case-close" id="caseClose" aria-label="Закрыть">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
-    <div class="case-cover"><img id="caseCover" src="" alt="" loading="lazy"></div>
+    <div class="case-cover"><img id="caseCover" src="" alt=""></div>
     <div class="case-body">
       <div class="case-meta">
         <span class="case-tag"  id="caseTag"></span>
@@ -555,16 +567,18 @@ body { background: #0A0A0A; min-height: 100vh; }
       const div = document.createElement('div');
       div.className = 'gallery-item';
       const img = document.createElement('img');
-      img.src     = src;
-      img.loading = 'lazy';
+      img.src      = src;
+      img.loading  = 'lazy';
+      img.decoding = 'async';
       div.appendChild(img);
       frag.appendChild(div);
     });
     els.gallery.innerHTML = '';
     els.gallery.appendChild(frag);
 
-    overlay.classList.add('open');
-    overlay.scrollTop = 0;
+    // открываем, когда обложка уже декодирована — без рывков и «чёрных» кадров
+    const show = () => { overlay.classList.add('open'); overlay.scrollTop = 0; };
+    els.cover.decode ? els.cover.decode().then(show, show) : show();
   }
 
   function closeCase() {
