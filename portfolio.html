@@ -11,7 +11,9 @@
   --radius: 28px;
   --container: 1200px;
   --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --bleed: 0px;          /* на телефоне окно заходит под системные панели */
 }
+@media (hover: none) and (pointer: coarse) { :root { --bleed: 150px; } }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -168,13 +170,17 @@ body { background: #0A0A0A; min-height: 100vh; }
    чтобы браузер не рендерил огромный слой с длинными скриншотами. */
 .case-overlay {
   position: fixed;
-  inset: 0;
+  top: calc(var(--bleed) * -1);
+  bottom: calc(var(--bleed) * -1);
+  left: 0;
+  right: 0;
   z-index: 1000;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 32px 16px;
+  padding: calc(32px + var(--bleed)) 16px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
   visibility: hidden;
@@ -188,7 +194,10 @@ body { background: #0A0A0A; min-height: 100vh; }
 .case-overlay::before {
   content: '';
   position: fixed;
-  inset: 0;
+  top: calc(var(--bleed) * -1);
+  bottom: calc(var(--bleed) * -1);
+  left: 0;
+  right: 0;
   background: rgba(0,0,0,0.88);
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -276,7 +285,7 @@ body { background: #0A0A0A; min-height: 100vh; }
   .header { padding: 20px 16px; }
   .filters-wrap { padding: 0 16px 20px; }
   .portfolio-grid { padding: 0 16px 60px; gap: 12px; grid-template-columns: 1fr; }
-  .case-overlay { padding: 16px 12px; }
+  .case-overlay { padding: calc(16px + var(--bleed)) 12px; }
   .case-body { padding: 20px 18px; gap: 18px; }
   .case-title { font-size: 26px; }
 }
@@ -438,7 +447,7 @@ body { background: #0A0A0A; min-height: 100vh; }
         "desc":     "Визитка для онлайн-магазина. Задача: создать элегантный дизайн для взрослой аудитории. Акцент на статусность, качество и доверие. Использована классическая типографика и сдержанная цветовая гамма.",
         "cover":    "img/portfolio/print/Превью2.png",
         "gallery": [
-          "img/portfolio/print/Визитка2.png",
+          "img/portfolio/print/test1.png",
           "img/portfolio/print/Визитка2_2.png"
         ]
       }</script>
