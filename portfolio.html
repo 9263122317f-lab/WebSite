@@ -263,6 +263,22 @@ body { background: #0A0A0A; min-height: 100vh; }
 .gallery-item img { width: 100%; height: auto; display: block; transition: transform 0.4s var(--ease); }
 .gallery-item:hover img { transform: scale(1.02); }
 
+/* ── ЗАГРУЗКА ГАЛЕРЕИ ── */
+.gallery-grid.is-loading { height: 0; overflow: hidden; visibility: hidden; gap: 0; }
+.gallery-loader { display: flex; flex-direction: column; gap: 14px; padding: 20px 0 12px; }
+.gallery-loader[hidden] { display: none; }
+.gallery-loader-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.gallery-loader-label {
+  font-family: 'Kinetika', sans-serif; font-size: 12px; color: #444;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.gallery-loader-pct {
+  font-family: 'MigraC', serif; font-size: 44px; line-height: 1; color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.gallery-loader-bar { height: 2px; background: #1e1e1e; border-radius: 2px; overflow: hidden; }
+.gallery-loader-fill { height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+
 .case-link {
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 20px; background: #1a1a1a; border: 1px solid #2a2a2a;
@@ -492,6 +508,13 @@ body { background: #0A0A0A; min-height: 100vh; }
       <div class="case-divider"></div>
       <div class="case-gallery">
         <div class="case-gallery-title">Работы</div>
+        <div class="gallery-loader" id="galleryLoader" role="status" hidden>
+          <div class="gallery-loader-row">
+            <span class="gallery-loader-label">Загрузка</span>
+            <span class="gallery-loader-pct" id="galleryPct">0%</span>
+          </div>
+          <div class="gallery-loader-bar"><div class="gallery-loader-fill" id="galleryFill"></div></div>
+        </div>
         <div class="gallery-grid" id="caseGallery"></div>
       </div>
       <a class="case-link" id="caseLink" href="#" target="_blank" rel="noopener noreferrer">
@@ -526,6 +549,9 @@ body { background: #0A0A0A; min-height: 100vh; }
     gallery:  document.getElementById('caseGallery'),
     link:     document.getElementById('caseLink'),
     linkName: document.getElementById('caseLinkName'),
+    loader:   document.getElementById('galleryLoader'),
+    pct:      document.getElementById('galleryPct'),
+    fill:     document.getElementById('galleryFill'),
   };
 
   function plural(n, one, few, many) {
@@ -570,6 +596,75 @@ body { background: #0A0A0A; min-height: 100vh; }
     setTimeout(() => { window.location.href = href; }, 180);
   });
 
+  // ── загрузка галереи: считаем реально загруженные картинки ──
+  let galleryRun = 0, galleryTimer = 0, galleryRaf = 0;
+
+  function renderProgress(v) {
+    els.pct.textContent = Math.round(v) + '%';
+    els.fill.style.transform = `scaleX(${v / 100})`;
+  }
+
+  function loadGallery(srcs) {
+    const run = ++galleryRun;
+    clearTimeout(galleryTimer);
+    cancelAnimationFrame(galleryRaf);
+    els.gallery.innerHTML = '';
+    els.loader.hidden = true;
+    renderProgress(0);
+
+    if (!srcs.length) { els.gallery.classList.remove('is-loading'); return; }
+    els.gallery.classList.add('is-loading');
+
+    let loaded = 0, target = 0, shown = 0, finished = false;
+    const total = srcs.length;
+
+    const reveal = () => {
+      if (run !== galleryRun) return;
+      finished = true;
+      clearTimeout(galleryTimer);
+      cancelAnimationFrame(galleryRaf);
+      els.loader.hidden = true;
+      els.gallery.classList.remove('is-loading');
+    };
+
+    const tick = () => {
+      if (run !== galleryRun) return;
+      shown = Math.min(target, shown + Math.max(0.5, (target - shown) * 0.14));
+      renderProgress(shown);
+      if (target === 100 && shown >= 100) { setTimeout(reveal, 220); return; }
+      galleryRaf = requestAnimationFrame(tick);
+    };
+
+    const done = () => {
+      if (run !== galleryRun) return;
+      loaded++;
+      target = Math.round(loaded / total * 100);
+      // всё уже в кэше и загрузилось мгновенно — индикатор не показываем
+      if (loaded === total && els.loader.hidden) reveal();
+    };
+
+    const frag = document.createDocumentFragment();
+    srcs.forEach(src => {
+      const div = document.createElement('div');
+      div.className = 'gallery-item';
+      const img = document.createElement('img');
+      img.decoding = 'async';
+      img.src = src;
+      div.appendChild(img);
+      frag.appendChild(div);
+      // ждём, пока картинка загрузится и декодируется — тогда показ без рывков
+      (img.decode ? img.decode() : new Promise(r => { img.onload = img.onerror = r; })).then(done, done);
+    });
+    els.gallery.appendChild(frag);
+
+    // индикатор появляется, только если загрузка дольше 150 мс
+    galleryTimer = setTimeout(() => {
+      if (run !== galleryRun || finished) return;
+      els.loader.hidden = false;
+      galleryRaf = requestAnimationFrame(tick);
+    }, 150);
+  }
+
   function openCase(data) {
     els.cover.src  = data.cover  || '';
     els.cover.alt  = data.title  || '';
@@ -586,19 +681,7 @@ body { background: #0A0A0A; min-height: 100vh; }
       els.link.style.display = 'none';
     }
 
-    const frag = document.createDocumentFragment();
-    (data.gallery || []).forEach(src => {
-      const div = document.createElement('div');
-      div.className = 'gallery-item';
-      const img = document.createElement('img');
-      img.src      = src;
-      img.loading  = 'lazy';
-      img.decoding = 'async';
-      div.appendChild(img);
-      frag.appendChild(div);
-    });
-    els.gallery.innerHTML = '';
-    els.gallery.appendChild(frag);
+    loadGallery(data.gallery || []);
 
     // открываем, когда обложка уже декодирована — без рывков и «чёрных» кадров
     const show = () => { overlay.classList.add('open'); overlay.scrollTop = 0; };
