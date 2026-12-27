@@ -190,42 +190,6 @@ body {
 .social-link:hover .icon-item { background: #202020; }
 .social-link:hover .icon-item img { transform: scale(1.1); }
 
-.stats-card {
-  display: flex;
-  align-items: stretch;
-  gap: 14px;
-  padding: 14px;
-  height: 100%;
-}
-.stat-box {
-  flex: 1;
-  background: #1A1A1A;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 8px;
-  transition: background 0.3s ease;
-}
-.stats-card:hover .stat-box { background: #222; }
-.stat-num { font-family: 'MigraC', serif; font-size: 48px; font-weight: 400; color: #fff; line-height: 1; letter-spacing: -0.02em; }
-.stat-label {
-  font-family: 'Kinetika', sans-serif;
-  font-size: 13px;
-  color: #6b6b6b;
-  text-align: center;
-  line-height: 1.4;
-  min-height: 2.8em;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  max-width: 120px;
-  word-break: break-word;
-}
-
-  
 .card-link {
   display: flex;
   flex-direction: column;
@@ -240,6 +204,102 @@ body {
 .card-link:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -4px;
+}
+
+/* ── ПЛАСТИНКА ── */
+.vinyl-card {
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.vinyl-card:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.vinyl-card.is-playing { border-color: rgba(255,255,255,0.14); }
+
+/* диск по центру карточки, на всю её высоту */
+.vinyl-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: calc(100% - 44px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+/* блик не вращается вместе с диском — так выглядит как настоящий свет на виниле */
+.vinyl-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from 25deg,
+    rgba(255,255,255,0) 0deg, rgba(255,255,255,0.10) 26deg, rgba(255,255,255,0) 60deg,
+    rgba(255,255,255,0) 180deg, rgba(255,255,255,0.07) 206deg, rgba(255,255,255,0) 240deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 20%, #000 20.5%);
+  mask: radial-gradient(circle, transparent 0 20%, #000 20.5%);
+}
+.vinyl-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, #0b0b0b 0 1.5px, #161616 1.5px 3px),
+    #0b0b0b;
+  box-shadow:
+    0 0 0 1px #262626,
+    inset 0 0 0 6px #0d0d0d,
+    0 26px 60px rgba(0,0,0,0.65);
+  will-change: transform;
+}
+.vinyl-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  background: #d9d9d9;
+  box-shadow: 0 0 0 3px #101010, 0 0 0 4px #2c2c2c;
+}
+.vinyl-label img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vinyl-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #0A0A0A;
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.14);
+}
+
+/* название слева сверху, кнопка справа снизу */
+.vinyl-meta {
+  position: absolute;
+  inset: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.vinyl-meta .btn { align-self: flex-end; }
+.vinyl-btn svg { display: block; }
+.vinyl-btn .i-pause { display: none; }
+.vinyl-card.is-playing .vinyl-btn { background: #fff; color: #000; }
+.vinyl-card.is-playing .i-play { display: none; }
+.vinyl-card.is-playing .i-pause { display: block; }
+
+/* средние экраны: пластинка уезжает вправо, чтобы не залезать на название */
+@media (max-width: 1100px) and (min-width: 861px) {
+  .vinyl-stage { left: auto; right: 26px; transform: translateY(-50%); }
+  .vinyl-meta { padding: 26px; }
+  .vinyl-meta .btn { align-self: flex-start; }
 }
 
 /* ── МОДАЛЬНОЕ ОКНО ── */
@@ -463,10 +523,32 @@ body {
   .social-row .icon-item { width: 100%; height: auto; aspect-ratio: 1; }
   .social-link { border-radius: 16px; }
 
-  .stats-card { flex-direction: column; padding: 14px; height: auto; gap: 10px; }
-  .stat-box { padding: 24px 20px; border-radius: 20px; width: 100%; }
-  .stat-num { font-size: 42px; }
-  .stat-label { font-size: 12px; min-height: auto; max-width: 100%; white-space: normal; }
+  /* пластинка: диск сверху, название и кнопка под ним */
+  .vinyl-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+  .vinyl-stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    height: auto;
+    width: min(72vw, 250px);
+  }
+  .vinyl-meta {
+    position: static;
+    padding: 0;
+    margin-top: 20px;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .vinyl-meta .btn { align-self: center; }
 }
 
 /* ── АНИМАЦИЯ ПЕРЕХОДА ── */
@@ -599,19 +681,24 @@ body {
   </div>
 
 
-  <div class="card c8 stats-card" aria-label="Статистика">
-    <div class="stat-box">
-      <div class="stat-num" aria-label="2 года опыта">02</div>
-      <div class="stat-label">Лет опыта</div>
+  <div class="card c8 vinyl-card" id="vinylCard" role="button" tabindex="0" aria-pressed="false" aria-label="Включить музыку">
+    <div class="vinyl-stage">
+      <div class="vinyl-disc" id="vinylDisc">
+        <div class="vinyl-label"><img src="img/music/cover.png" alt="" draggable="false"></div>
+        <div class="vinyl-hole"></div>
+      </div>
     </div>
-    <div class="stat-box">
-      <div class="stat-num" aria-label="Более 50 заказов">50+</div>
-      <div class="stat-label">Выполненных заказов</div>
+    <div class="vinyl-meta">
+      <div class="panel-text">
+        <span class="eyebrow">Tame Impala</span>
+        <span class="title">One More Hour</span>
+      </div>
+      <span class="btn vinyl-btn" aria-hidden="true">
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.4-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>
+      </span>
     </div>
-    <div class="stat-box">
-      <div class="stat-num" aria-label="Круглосуточная поддержка">24/7</div>
-      <div class="stat-label">Поддержка клиентов</div>
-    </div>
+    <audio id="vinylAudio" src="audio/one-more-hour.mp3" preload="none" loop></audio>
   </div>
 
 </main>
@@ -726,6 +813,81 @@ body {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeModal();
   });
+
+  // Пластинка: плавный разгон и остановка, музыка появляется и затихает плавно
+  (function () {
+    const card  = document.getElementById('vinylCard');
+    const audio = document.getElementById('vinylAudio');
+    const disc  = document.getElementById('vinylDisc');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const MAX_SPEED = 120;      // градусов в секунду
+    let angle = 0, speed = 0, target = 0, last = 0, raf = 0, fadeRaf = 0;
+    let playing = false;
+
+    function frame(now) {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      speed += (target - speed) * Math.min(1, dt * 2.6);
+      angle = (angle + speed * dt) % 360;
+      disc.style.transform = 'rotate(' + angle + 'deg)';
+      if (target === 0 && speed < 0.4) { speed = 0; raf = 0; return; }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function spin(on) {
+      target = (on && !reduceMotion) ? MAX_SPEED : 0;
+      if (!raf && (target || speed)) {
+        last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+    }
+
+    function fadeVolume(to, ms, done) {
+      cancelAnimationFrame(fadeRaf);
+      const from = audio.volume, start = performance.now();
+      (function step(now) {
+        const k = Math.min((now - start) / ms, 1);
+        audio.volume = from + (to - from) * k;
+        if (k < 1) fadeRaf = requestAnimationFrame(step);
+        else if (done) done();
+      })(start);
+    }
+
+    function render(on) {
+      card.classList.toggle('is-playing', on);
+      card.setAttribute('aria-pressed', String(on));
+      card.setAttribute('aria-label', on ? 'Поставить музыку на паузу' : 'Включить музыку');
+      spin(on);
+    }
+
+    async function play() {
+      playing = true;
+      render(true);
+      try {
+        if (audio.paused) audio.volume = 0;
+        await audio.play();
+        fadeVolume(1, 700);
+      } catch (err) {
+        // файл не найден или браузер не дал запустить — возвращаем пластинку в покой
+        playing = false;
+        render(false);
+      }
+    }
+
+    function pause() {
+      playing = false;
+      render(false);
+      fadeVolume(0, 450, function () { if (!playing) audio.pause(); });
+    }
+
+    function toggle() { playing ? pause() : play(); }
+
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  })();
 
   // Плавный переход при клике на ссылки
   document.querySelectorAll('a[href]').forEach(link => {
