@@ -251,6 +251,11 @@ body { background: #0A0A0A; min-height: 100vh; }
 .case-date { font-family: 'Kinetika', sans-serif; font-size: 12px; color: #444; }
 .case-title { font-family: 'MigraC', serif; font-size: 36px; font-weight: 400; color: #fff; line-height: 1.1; }
 .case-desc { font-family: 'Kinetika', sans-serif; font-size: 15px; color: #6b6b6b; line-height: 1.7; white-space: pre-wrap; }
+.case-desc a {
+  color: #fff; text-decoration: underline; text-decoration-color: #555;
+  text-underline-offset: 3px; transition: text-decoration-color 0.2s ease;
+}
+.case-desc a:hover { text-decoration-color: #fff; }
 .case-divider { width: 100%; height: 1px; background: #1e1e1e; }
 
 .case-gallery { display: flex; flex-direction: column; gap: 12px; }
@@ -261,6 +266,7 @@ body { background: #0A0A0A; min-height: 100vh; }
 .gallery-grid { display: flex; flex-direction: column; gap: 10px; }
 .gallery-item { border-radius: 16px; overflow: hidden; background: #111; }
 .gallery-item img { width: 100%; height: auto; display: block; transition: transform 0.4s var(--ease); }
+.gallery-item video { width: 100%; height: auto; display: block; background: #000; }
 .gallery-item:hover img { transform: scale(1.02); }
 
 /* ── ЗАГРУЗКА ГАЛЕРЕИ ── */
@@ -342,6 +348,151 @@ body { background: #0A0A0A; min-height: 100vh; }
 
 <div class="page-content">
   <main class="portfolio-grid" id="portfolioGrid">
+
+    <!-- Визитка Rostok Extrim -->
+    <div class="portfolio-card" data-category="print" aria-label="Визитка Rostok Extrim" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "Визитка Rostok Extrim",
+        "tag":      "Печать",
+        "date":     "Декабрь 2026",
+        "desc":     "Двусторонняя визитка для магазина товаров для рыбалки и туризма. На лицевой стороне — щука в брызгах воды и крупный заголовок, которые сразу показывают направление магазина. На обороте — контакты, адрес, график работы и QR-коды на сайт и VK.",
+        "cover":    "img/portfolio/print/rostok/cover.png",
+        "gallery": [
+          "img/portfolio/print/rostok/1.png",
+          "img/portfolio/print/rostok/2.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/print/rostok/cover.png" alt="Визитка Rostok Extrim" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">Печать</span>
+          <span class="card-name">Визитка Rostok Extrim</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Баннеры + SMM Тайный Ангел -->
+    <div class="portfolio-card" data-category="banner smm" aria-label="Баннеры и SMM Тайный Ангел" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "Тайный Ангел",
+        "tag":      "Баннеры + SMM",
+        "date":     "Декабрь 2026",
+        "desc":     "Афиша и правила игры «Тайный Ангел» к молодёжному служению 26 декабря. Горизонтальные слайды и вертикальный формат под социальные сети в единой новогодней стилистике.",
+        "cover":    "img/portfolio/banner/angel/1.png",
+        "gallery": [
+          "img/portfolio/banner/angel/1.png",
+          "img/portfolio/banner/angel/2.png",
+          "img/portfolio/banner/angel/3.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/banner/angel/1.png" alt="Тайный Ангел" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">Баннеры + SMM</span>
+          <span class="card-name">Тайный Ангел</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- SMM Бородач -->
+    <div class="portfolio-card" data-category="smm" aria-label="SMM Бородач" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "Бородач",
+        "tag":      "SMM",
+        "date":     "2026",
+        "desc":     "Визуальное оформление социальных сетей проекта «Бородач».",
+        "cover":    "img/portfolio/smm/borodach/1.png",
+        "gallery": [
+          "img/portfolio/smm/borodach/1.png",
+          "img/portfolio/smm/borodach/2.png",
+          "img/portfolio/smm/borodach/3.png",
+          "img/portfolio/smm/borodach/4.png",
+          "img/portfolio/smm/borodach/5.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/smm/borodach/1.png" alt="Бородач" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">SMM</span>
+          <span class="card-name">Бородач</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Брендинг + SMM WoW DJ -->
+    <div class="portfolio-card" data-category="brand smm" aria-label="Брендинг и SMM WoW DJ" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "WoW DJ",
+        "tag":      "Брендинг + SMM",
+        "date":     "2026",
+        "desc":     "[WOW DJ](https://t.me/coursewowdj) — онлайн-курс по свадебному DJ-гу. Брендинг + введение социальных сетей.",
+        "cover":    "img/portfolio/brand/wowdj/1.png",
+        "gallery": [
+          "img/portfolio/brand/wowdj/1.png",
+          "img/portfolio/brand/wowdj/2.png",
+          "img/portfolio/brand/wowdj/3.png",
+          "img/portfolio/brand/wowdj/4.png",
+          "img/portfolio/brand/wowdj/5.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/brand/wowdj/1.png" alt="WoW DJ" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">Брендинг + SMM</span>
+          <span class="card-name">WoW DJ</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- Брендинг Альфа-курс -->
+    <div class="portfolio-card" data-category="brand" aria-label="Брендинг Альфа-курс" role="button" tabindex="0">
+      <script type="application/json" class="case-data">{
+        "title":    "Альфа-курс",
+        "tag":      "Брендинг",
+        "date":     "2026",
+        "desc":     "[Альфа-курс](https://t.me/AlphaCourseDB) — это серия встреч, где говорят о больших вопросах — честно и без осуждения.\n\nБренд был русифицирован и взят с зарубежной страны. Оригинал: [Alpha Course в Instagram](https://www.instagram.com/alphacourse/).",
+        "cover":    "img/portfolio/brand/alpha/1.png",
+        "gallery": [
+          "img/portfolio/brand/alpha/1.png",
+          "img/portfolio/brand/alpha/2.png",
+          "img/portfolio/brand/alpha/3.png",
+          "img/portfolio/brand/alpha/4.png",
+          "img/portfolio/brand/alpha/5.png"
+        ]
+      }</script>
+      <div class="card-cover">
+        <img src="img/portfolio/brand/alpha/1.png" alt="Альфа-курс" loading="lazy">
+      </div>
+      <div class="card-info">
+        <div class="card-text">
+          <span class="card-label">Брендинг</span>
+          <span class="card-name">Альфа-курс</span>
+        </div>
+        <span class="card-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </div>
 
     <!-- Сайт Cosmetolog -->
     <div class="portfolio-card" data-category="site" aria-label="Сайт Cosmetolog" role="button" tabindex="0">
@@ -533,8 +684,6 @@ body { background: #0A0A0A; min-height: 100vh; }
 <script>
   'use strict';
 
-  const RECENT_COUNT = 6;
-
   const cards      = Array.from(document.querySelectorAll('.portfolio-card'));
   const btns       = document.querySelectorAll('.filter-btn');
   const counter    = document.getElementById('cardCount');
@@ -566,8 +715,8 @@ body { background: #0A0A0A; min-height: 100vh; }
 
   function filter(cat) {
     let visible = 0;
-    cards.forEach((card, i) => {
-      const show = cat === 'all' ? i < RECENT_COUNT : card.dataset.category === cat;
+    cards.forEach(card => {
+      const show = cat === 'all' || card.dataset.category.split(/\s+/).includes(cat);
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     });
@@ -647,13 +796,26 @@ body { background: #0A0A0A; min-height: 100vh; }
     srcs.forEach(src => {
       const div = document.createElement('div');
       div.className = 'gallery-item';
-      const img = document.createElement('img');
-      img.decoding = 'async';
-      img.src = src;
-      div.appendChild(img);
+      let ready;
+      if (/\.(mp4|webm|m4v)(\?.*)?$/i.test(src)) {
+        // видео: ждём метаданные; #t=0.1 заставляет Safari показать первый кадр
+        const v = document.createElement('video');
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = 'metadata';
+        v.src = src + '#t=0.1';
+        ready = new Promise(r => { v.onloadedmetadata = v.onerror = r; });
+        div.appendChild(v);
+      } else {
+        // картинка: ждём загрузку и декодирование — тогда показ без рывков
+        const img = document.createElement('img');
+        img.decoding = 'async';
+        img.src = src;
+        ready = img.decode ? img.decode() : new Promise(r => { img.onload = img.onerror = r; });
+        div.appendChild(img);
+      }
       frag.appendChild(div);
-      // ждём, пока картинка загрузится и декодируется — тогда показ без рывков
-      (img.decode ? img.decode() : new Promise(r => { img.onload = img.onerror = r; })).then(done, done);
+      ready.then(done, done);
     });
     els.gallery.appendChild(frag);
 
@@ -665,13 +827,31 @@ body { background: #0A0A0A; min-height: 100vh; }
     }, 150);
   }
 
+  // описание: поддерживает ссылки в формате [текст](https://...)
+  function renderDesc(text) {
+    els.desc.textContent = '';
+    const re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) els.desc.append(text.slice(last, m.index));
+      const a = document.createElement('a');
+      a.href = m[2];
+      a.textContent = m[1];
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      els.desc.append(a);
+      last = re.lastIndex;
+    }
+    if (last < text.length) els.desc.append(text.slice(last));
+  }
+
   function openCase(data) {
     els.cover.src  = data.cover  || '';
     els.cover.alt  = data.title  || '';
     els.tag.textContent   = data.tag   || '';
     els.date.textContent  = data.date  || '';
     els.title.textContent = data.title || '';
-    els.desc.textContent  = data.desc  || '';
+    renderDesc(data.desc || '');
 
     if (data.link && data.link !== '#') {
       els.link.href = data.link;
@@ -689,6 +869,7 @@ body { background: #0A0A0A; min-height: 100vh; }
   }
 
   function closeCase() {
+    els.gallery.querySelectorAll('video').forEach(v => v.pause());   // чтобы звук не продолжал играть
     overlay.classList.remove('open');
   }
 
